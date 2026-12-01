@@ -1,0 +1,366 @@
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     1
+
+              Claim_     Incident_        Date_
+       Obs    Number        Date       Received    Claim_Type                        Claim_Site
+
+         1    2002001    05JAN2002    20JAN2002    Passenger Property Loss/Person    Checked Baggage
+         2    2002002    10FEB2003    15FEB2003    Property Damage                   Checked Baggage
+         3    2002003    03MAR2004    01MAR2004    Passenger Property Loss           Checked Baggage
+         4    2002004    12APR2005    30APR2005    Passenger Property Loss/Person    Checkpoint
+         5    2002005    22MAY2006    02JUN2006    -                                 -
+         6    2002006    01JUN2007    10JUN2007    Property Damage                   Other
+         7    2002007    15JUL2008    25JUL2008    Employee Loss (MPCECA)            Checkpoint
+         8    2002008            .    05AUG2009    Property Damage                   Checked Baggage
+         9    2002009    09SEP2010    19SEP2010    Passenger Property Loss           Checked Baggage
+        10    2002010    11OCT2011    21OCT2011    Property Damage                   Checked Baggage
+        11    2002011    02NOV2012    12NOV2012    Passenger Property Loss/Person    Checkpoint
+        12    2002012    14DEC2013    20DEC2013    Property Damage                   Motor Vehicle
+        13    2002013    07JAN2014    17JAN2014    Passenger Property Loss           Checked Baggage
+        14    2002014    19FEB2015    01MAR2015    Property Damage                   Checkpoint
+        15    2002015    28MAR2016    05APR2016    Passenger Property Loss           Checked Baggage
+        16    2002016    16APR2017    26APR2017    Property Damage                   Other
+        17    2002017    10MAY2018    20MAY2018    Property Damage                   Checked Baggage
+        18    2002018    13JUN2009    23JUN2009    Passenger Property Loss           Checkpoint
+        19    2002018    13JUN2009    23JUN2009    Passenger Property Loss           Checkpoint
+        20    2002019    01AUG2012    05AUG2012    Passenger Property Loss/Person    Checked Baggage
+
+                                          Close_    Item_          Airport_
+       Obs    Disposition                 Amount    Category         Code      Airport_Name           County
+
+         1    Approve in Full              45.50    Clothing         HNL       Honolulu Intl          Honolulu
+         2    Deny                          0.00    Luggage          LAX       Los Angeles Intl       Los Angeles
+         3    Settle                      120.00    Electronics      JFK       John F Kennedy Intl    Queens
+         4    Approve in Full              75.25    Jewelry          HNL       Honolulu Intl          Honolulu
+         5    -                            10.00    Cameras          OGG       Kahului                Maui
+         6    Closed: Canceled              0.00    Luggage          ORD       Ohare Intl             Cook
+         7    Closed: Contractor Claim     33.00    Clothing         LAX       Los Angeles Intl       Los Angeles
+         8    Deny                          0.00    Luggage          JFK       John F Kennedy Intl    Queens
+         9    Approve in Full             210.00    Electronics      HNL       Honolulu Intl          Honolulu
+        10    Settle                       60.00    Luggage          OGG       Kahului                Maui
+        11    Deny                          0.00    Clothing         ORD       Ohare Intl             Cook
+        12    Approve in Full             300.00    Vehicle          LAX       Los Angeles Intl       Los Angeles
+        13    Settle                       88.80    Electronics      HNL       Honolulu Intl          Honolulu
+        14    Approve in Full             150.00    Luggage          JFK       John F Kennedy Intl    Queens
+        15    Deny                          0.00    Cameras          HNL       Honolulu Intl          Honolulu
+        16    Settle                       95.00    Luggage          OGG       Kahului                Maui
+        17    Deny                          0.00    Luggage          ORD       Ohare Intl             Cook
+        18    Approve in Full              55.00    Clothing         LAX       Los Angeles Intl       Los Angeles
+        19    Approve in Full              55.00    Clothing         LAX       Los Angeles Intl       Los Angeles
+        20    Settle                       70.00    Jewelry          HNL       Honolulu Intl          Honolulu
+
+
+       Obs    City           State    StateName
+
+         1    Honolulu        HI      HAWAII
+         2    Los Angeles     CA      california
+         3    New York        NY      New York
+         4    Honolulu        hi      Hawaii
+         5    Kahului         HI      HAWAII
+         6    Chicago         IL      Illinois
+         7    Los Angeles     CA      CALIFORNIA
+         8    New York        NY      NEW YORK
+         9    Honolulu        HI      Hawaii
+        10    Kahului         HI      HAWAII
+        11    Chicago         IL      Illinois
+        12    Los Angeles     CA      California
+        13    Honolulu        HI      Hawaii
+        14    New York        NY      New York
+        15    Honolulu        HI      Hawaii
+        16    Kahului         HI      HAWAII
+        17    Chicago         IL      Illinois
+        18    Los Angeles     CA      California
+        19    Los Angeles     CA      California
+        20    Honolulu        HI      Hawaii
+
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        T1.CLAIMS_CLEANED      Observations          21
+                          Member Type          DATA                   Variables             14
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 18:25:28    Deleted Observations  0
+                          Last Modified        12/01/2026 18:25:28    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                Engine/Host Dependent Information
+
+Filename           /tmp/work/r_d3111da4293c454c88dc1e551caa6c8f/work/6c44e2e6-ccf2-4ac1-94b6-771d1154c7ef/claims_cleaned.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       9373122
+Access Permission  rw-r--r--
+File Size (bytes)  11968
+
+
+                                               Variables in Creation Order
+
+                                       #    Variable         Type    Len    Format
+
+                                       1    Claim_Number     Char     12
+                                       2    Incident_Date    Num       8    DATE9.
+                                       3    Date_Received    Num       8    DATE9.
+                                       4    Claim_Type       Char     30
+                                       5    Claim_Site       Char     30
+                                       6    Disposition      Char     30
+                                       7    Close_Amount     Num       8
+                                       8    Item_Category    Char     30
+                                       9    Airport_Code     Char      4
+                                      10    Airport_Name     Char     40
+                                      11    County           Char     20
+                                      12    City             Char     20
+                                      13    State            Char      2
+                                      14    StateName        Char     20
+
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     3
+
+                                                   The FREQ Procedure
+
+                                              Claim_Site         Frequency
+                                              ----------------------------
+                                              -                         1
+                                              Checked Baggage          10
+                                              Checkpoint                7
+                                              Motor Vehicle             1
+                                              Other                     2
+
+                                         Disposition                 Frequency
+                                         -------------------------------------
+                                         -                                  1
+                                         Approve in Full                    7
+                                         Closed: Canceled                   1
+                                         Closed: Contractor Claim           1
+                                         Deny                               6
+                                         Settle                             5
+
+                                      Claim_Type                        Frequency
+                                      -------------------------------------------
+                                      -                                        1
+                                      Employee Loss (MPCECA)                   1
+                                      Passenger Property Loss                  6
+                                      Passenger Property Loss/Person           4
+                                      Property Damage                          9
+
+                                               Date_Received    Frequency
+                                               --------------------------
+                                                        2002           1
+                                                        2003           1
+                                                        2004           1
+                                                        2005           1
+                                                        2006           1
+                                                        2007           1
+                                                        2008           1
+                                                        2009           3
+                                                        2010           1
+                                                        2011           1
+                                                        2012           2
+                                                        2013           1
+                                                        2014           2
+                                                        2015           1
+                                                        2016           1
+                                                        2017           1
+                                                        2018           1
+
+                                               Incident_Date    Frequency
+                                               --------------------------
+                                                        2002           1
+                                                        2003           1
+                                                        2004           1
+                                                        2005           1
+                                                        2006           1
+                                                        2007           1
+                                                        2008           1
+                                                        2009           2
+                                                        2010           1
+                                                        2011           1
+                                                        2012           2
+                                                        2013           1
+                                                        2014           2
+                                                        2015           1
+                                                        2016           1
+                                                        2017           1
+                                                        2018           1
+
+                                                 Frequency Missing = 1
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     4
+
+           Claim_     Incident_        Date_                                                                 Close_
+    Obs    Number        Date       Received    Claim_Type                 Claim_Site         Disposition    Amount
+
+     3     2002003    03MAR2004    01MAR2004    Passenger Property Loss    Checked Baggage      Settle         120
+
+           Item_          Airport_                                                          State
+    Obs    Category         Code      Airport_Name           County    City        State    Name
+
+     3     Electronics      JFK       John F Kennedy Intl    Queens    New York     NY      New York
+
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          Claim_Site         Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          -                         1        4.76             1         4.76
+                          Checked Baggage          10       47.62            11        52.38
+                          Checkpoint                7       33.33            18        85.71
+                          Motor Vehicle             1        4.76            19        90.48
+                          Other                     2        9.52            21       100.00
+
+                                                                          Cumulative    Cumulative
+                     Disposition                 Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+                     -                                  1        4.76             1         4.76
+                     Approve in Full                    7       33.33             8        38.10
+                     Closed: Canceled                   1        4.76             9        42.86
+                     Closed: Contractor Claim           1        4.76            10        47.62
+                     Deny                               6       28.57            16        76.19
+                     Settle                             5       23.81            21       100.00
+
+                                                                             Cumulative    Cumulative
+                  Claim_Type                        Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                  -                                        1        4.76             1         4.76
+                  Employee Loss (MPCECA)                   1        4.76             2         9.52
+                  Passenger Property Loss                  6       28.57             8        38.10
+                  Passenger Property Loss/Person           4       19.05            12        57.14
+                  Property Damage                          9       42.86            21       100.00
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                       Claim Type
+
+                                                                          Cumulative    Cumulative
+                      Claim_Type                 Frequency     Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      Employee Loss (MPCECA)            1        5.00             1         5.00
+                      Passenger Property Loss           9       45.00            10        50.00
+                      Property Damage                   9       45.00            19        95.00
+                      Unknown                           1        5.00            20       100.00
+
+                                                   The Jenner System               18:25 Tuesday, December 1, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                       Claim Site
+
+                                              Claim_Site         Frequency
+                                              ----------------------------
+                                              Checked Baggage          10
+                                              Checkpoint                6
+                                              Other                     2
+                                              Motor Vehicle             1
+                                              Unknown                   1
+
+                                         Disposition                 Frequency
+                                         -------------------------------------
+                                         Approve in Full                    6
+                                         Deny                               6
+                                         Settle                             5
+                                         Closed: Contractor Claim           1
+                                         Closed:Canceled                    1
+                                         Unknown                            1
+
+                                                       Claim Type
+
+                                          Claim_Type                 Frequency
+                                          ------------------------------------
+                                          Passenger Property Loss           9
+                                          Property Damage                   9
+                                          Employee Loss (MPCECA)            1
+                                          Unknown                           1
+
+                                                      Date Issues
+
+                                               Date_Issues     Frequency
+                                               -------------------------
+                                               Needs Review           3
+
+                                                 Frequency Missing = 17
+
+                                            Overall Date Issues in the Data        18:25 Tuesday, December 1, 2026     8
+
+                                                      Date Issues
+
+                                               Date_Issues     Frequency
+                                               -------------------------
+                                                                     17
+                                               Needs Review           3
+
+                                                    Claims Per Year                18:25 Tuesday, December 1, 2026     9
+
+                                                     Incident Date
+
+                                               Incident_Date    Frequency
+                                               --------------------------
+                                                        2002           1
+                                                        2003           1
+                                                        2005           1
+                                                        2006           1
+                                                        2007           1
+                                                        2008           1
+                                                        2009           1
+                                                        2010           1
+                                                        2011           1
+                                                        2012           2
+                                                        2013           1
+                                                        2014           2
+                                                        2015           1
+                                                        2016           1
+                                                        2017           1
+
+                             Frequency for Claim Type, Claim Site & Disposition For Hawaii                            10
+                                                                                   18:25 Tuesday, December 1, 2026
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+Claim Type                    3
+Claim Site                    4
+Disposition                   4
+
+
+                                                       Claim Type
+
+                                          Claim_Type                 Frequency
+                                          ------------------------------------
+                                          Passenger Property Loss           6
+                                          Property Damage                   2
+                                          Unknown                           1
+
+                                                       Claim Site
+
+                                              Claim_Site         Frequency
+                                              ----------------------------
+                                              Checked Baggage           6
+                                              Checkpoint                1
+                                              Other                     1
+                                              Unknown                   1
+
+                                              Disposition        Frequency
+                                              ----------------------------
+                                              Settle                    4
+                                              Approve in Full           3
+                                              Deny                      1
+                                              Unknown                   1
+
+                                           Close Amount Statistics for Hawaii      18:25 Tuesday, December 1, 2026    11
+
+                                     Analysis Variable : Close_Amount Close Amount
+
+                                      Mean         Minimum         Maximum             Sum
+                              ------------------------------------------------------------
+                                        73               0             210             655
+                              ------------------------------------------------------------
+

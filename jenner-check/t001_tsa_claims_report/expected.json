@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T18:25:40.187838Z",
+  "_captured_run_id": "r_d3111da4293c454c88dc1e551caa6c8f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: 1 duplicate observations were output to DUPOUT dataset.",
+    "NOTE: The data set T1.TABLE1 has 20 observations and 14 variables.",
+    "NOTE: The data set T1.TABLE2 has 20 observations and 13 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

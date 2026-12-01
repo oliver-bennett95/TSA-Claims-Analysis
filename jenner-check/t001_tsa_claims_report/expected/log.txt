@@ -1,0 +1,278 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname t1 "%sysfunc(pathname(work))";
+NOTE: Library T1 assigned path=/tmp/work/r_d3111da4293c454c88dc1e551caa6c8f/work/6c44e2e6-ccf2-4ac1-94b6-771d1154c7ef.
+3          options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+4          /* stand-in rows with the TSAClaims2002_2017.csv column layout, replacing the proc import of the full file */
+5          data t1.claims_cleaned;
+6            infile datalines dsd truncover;
+7            input Claim_Number :$12. Incident_Date :date9. Date_Received :date9. Claim_Type :$30. Claim_Site :$30.
+8                  Disposition :$30. Close_Amount :comma12.2 Item_Category :$30. Airport_Code :$4. Airport_Name :$40.
+9                  County :$20. City :$20. State :$2. StateName :$20.;
+10           format Incident_Date Date_Received date9.;
+11         datalines;
+33         ;
+34         run;
+NOTE: DATA T1.CLAIMS_CLEANED
+
+NOTE: Processing inline DATALINES (21 lines)
+
+NOTE: The data set T1.CLAIMS_CLEANED has 21 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35
+36         * importing the SAS naming conventions ;
+37         options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+38
+39
+40         * Use every row to guess the type of column (because the CSV file has a lot of missing values) so we want SAS to use every row it can to determine
+41           the type of column ;
+42         /* proc import of TSAClaims2002_2017.csv: the rows are created in autoexec.sas */
+43
+44
+45
+46         /* E x p l o r e   D a t a */
+47         * Use varnum in the proc contents to see the order the columns are in the table and not alphabetic order
+48           Look at the total number of obs and variables, then look at the "Variable in Creation Order" look at the Format and see BEST12. to later change ;
+49         proc print data=t1.claims_cleaned (obs=20);
+50         run;
+NOTE: PROC PRINT data=T1.CLAIMS_CLEANED
+
+NOTE: PROC PRINT completed: 20 observations printed, 14 variables
+
+NOTE: There were 20 observations read from the data set T1.CLAIMS_CLEANED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52         proc contents data=t1.claims_cleaned varnum;
+53         run;
+NOTE: PROC CONTENTS data=T1.CLAIMS_CLEANED
+
+54
+55         * Explore the columns that need fixing and use the proc freq procedure since all the columns are categorical ;
+56         * the FREQ proc allows you to see distinct values in each column and you can format date columns here too especially if you want to see a date
+57           column by year or by month which would be better since you would have a TON of distinct date values to comb thru ;
+58         proc freq data=t1.claims_cleaned;
+59         	tables claim_site
+60         			disposition
+61         			claim_type
+62         			date_received
+63         			incident_date / nocum nopercent;
+64         	format date_received incident_date year4.;
+65         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+66
+67         * Checking to see if the incident date happens before the date received
+68           where "date recieved is prior to incident date" ;
+69         proc print data=t1.claims_cleaned;
+70         	where date_received < incident_date;
+71         	format date_received incident_date date9. ;
+72         run;
+NOTE: PROC PRINT data=T1.CLAIMS_CLEANED
+
+NOTE: PROC PRINT completed: 1 observations printed, 14 variables
+
+NOTE: There were 1 observations read from the data set T1.CLAIMS_CLEANED.
+      WHERE date_received<incident_date;
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73
+74         proc freq data=t1.claims_cleaned;
+75         	tables claim_site disposition claim_type ;
+76         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+77
+78
+79         /* P r e p a r e   D a t a */ *
+80         	- Remove duplicate rows
+81         	- sort the data by acsending Incident_Date
+82         	- Clean the Claim_Site column
+83         	- Clean the disposition column
+84         	- Clean the claim_type column
+85         	- Convert State values to UPPERCASE and Statename to Propcase
+86         	- Create a new column to indicate date issues.
+87         	- Add permanet labels and formats
+88         	- Exclude County and City from the output.  ;
+89
+90         * remove entirely duplicated rows, 27 rows were removed;
+91         proc sort data=t1.claims_cleaned
+92         		out=t1.table1 nodupkey
+93         		dupout=duppies ;
+94         	by _all_;
+95         run;
+NOTE: PROC SORT data=T1.CLAIMS_CLEANED
+
+NOTE: There were 21 observations read from the data set T1.CLAIMS_CLEANED.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set T1.TABLE1 has 20 observations and 14 variables.
+NOTE: PROC SORT statement used.
+96
+97         * sort the data by acsending Incident_date ;
+98         proc sort data=t1.table1;
+99         	by Incident_date;
+100        run;
+NOTE: PROC SORT data=T1.TABLE1
+
+NOTE: There were 20 observations read from the data set T1.TABLE1.
+NOTE: The data set T1.TABLE1 has 20 observations and 14 variables.
+NOTE: PROC SORT statement used.
+101
+102        * Add permanent labels to columns by replacing any underscore with a space ;
+103        data t1.table2;
+104        	set t1.table1;
+105        	if claim_site  IN ('','-') 											then claim_site='Unknown' ;
+106        	if disposition IN ('','-') 											then disposition='Unknown' ;
+107        		else if disposition= 'losed: Contractor Claim' 					then disposition='Closed:Contractor Claim';
+108        		else if disposition= 'Closed: Canceled' 						then disposition='Closed:Canceled';
+109        	if claim_type  IN ('','-') 											then claim_type='Unknown' ;
+110        		if find(Claim_Type, '/') ne 0 then Claim_Type = SCAN(Claim_Type, 1,'/');
+111        	State=upcase(State);
+112        	StateName=propcase(StateName);
+113        	if (Incident_Date > Date_received or
+114        	    Date_received = .             or
+115        	    Incident_Date = .			  or
+116        	    year(Incident_Date) < 2002    or
+117        	    year(Incident_Date) > 2017    or
+118        	    year(Date_received) < 2002    or
+119        	    year(Date_received) > 2017) then Date_Issues="Needs Review";
+120        	format Incident_Date Date_Received date9. Close_Amount dollar20.2;
+121        	label Airport_Code=  "Airport Code"
+122        	      Airport_Name=  "Airport Name"
+123        	      Claim_Number=  "Claim Number"
+124        	      Claim_Site=    "Claim Site"
+125        	      Claim_Type=    "Claim Type"
+126        	      Close_Amount=  "Close Amount"
+127        	      Date_Received= "Date Received"
+128        	      StateName=     "State Name"
+129        	      Incident_Date= "Incident Date"
+130        	      Item_Category= "Item Category"
+131        	      Date_Issues=   "Date Issues";
+132        	drop County City;
+133        run;
+NOTE: DATA T1.TABLE2
+
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 116:26
+
+NOTE: There were 20 observations read from the data set T1.TABLE1.
+NOTE: The data set T1.TABLE2 has 20 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+134
+135        proc freq data=t1.table2;
+136        	table claim_type;
+137        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+138
+139        * Checking to see if everything we did above actually worked ;
+140        proc freq data=t1.table2 order=freq;
+141        	tables claim_site
+142        			disposition
+143        			claim_type
+144        			date_issues / nocum nopercent;
+145        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+146
+147        /* A n a l y z e   D a t a */
+148        * The final output should be PDF
+149        	1. How many date issues are in the data ?                     = 4,421 date issues
+150        	For the remaining analysis remove all rows with date issues   = 516,587 records remaining
+151        	2. How many claims per year of Incident Date ? INCLUDE PLOT   = 15 diff years of claims per year
+152        	3. Create a dynamic code where inputting a specific state value can answer the following:
+153        		- What are the freq for Claim Type for a selected state?
+154        		- what are the freq values for Claim Site for a state?
+155        		- What are the freq values for Disposition for a state?
+156        		- What is the mean, min, max, and sum of Close Amount for a state? (round no decimals) ;
+157
+158        * Add proclabel for each procedure this will clean up the sections in the PDF;
+159
+160
+161        /**********************/
+162        /* P D F  O U T P U T */
+163        /**********************/
+164        %let outpath=.;
+165        ods pdf file="&outpath/ClaimsReport.pdf" pdftoc=1 startpage=off;
+166        ods noproctitle;
+167
+168        ods proclabel "Overall Data Issues";
+169        title "Overall Date Issues in the Data";
+170        proc freq data=t1.table2 ;
+171        	table Date_Issues / missing nocum nopercent;
+172        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+173        title;
+174
+175        * Instead of having to create a new column called year that would group by each year,  just format the column name at the bottom with the year4. format ;
+176        * Remember you must have ods graphics on before you do plots and you have to do slash plots=  then you can change the default vertical graph to horizontal
+177          and change the default freq counts to a graph that shows percentages. ;
+178        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+179        ods proclabel "Overall Claims Per Year";
+180        title 'Claims Per Year';
+181        proc freq data=t1.table2 order= formatted ;
+182        	table Incident_Date /nocum nopercent plots=freqplot(orient=horizontal /*scale=percent*/) ;
+183        	format Incident_Date year4. ;
+184        	where Date_Issues is null;
+185        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+186        title;
+187
+188
+189        %let state=Hawaii;
+190        ods proclabel "&state Claims Overview";
+191        title "Frequency for Claim Type, Claim Site & Disposition For &state" ;
+192        proc freq data=t1.table2 order=freq nlevels ;
+193        	table claim_type claim_site disposition / nocum nopercent;
+194        	where statename="&state" AND Date_Issues is null;
+195        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+196        title;
+197
+198        * Dont need the BY statement because of the WHERE statement ;
+199        ods proclabel "Close Amount Statistics";
+200        title "Close Amount Statistics for &state";
+201        proc means data=t1.table2 mean min max maxdec=0 sum;
+202        	var close_amount;
+203        	where statename="&state" and Date_Issues is null;
+204        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+205        title;
+206
+207        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_d3111da4293c454c88dc1e551caa6c8f/ClaimsReport.pdf.
+208
+209
+210        * Export Data (above)
+211
+212        	- Export to PDF using an ODS statement
+213        	- Customize the procedure labels in your report ;
+214
+215        *	- the ods pdf needs the file= to tell SAS where the file should go
+216          	- then ods noproctitle to get rid of the "The FREQ Procedure"
+217          	- add title ''
+218          	- adding the title at the bottom ends the title statement and also close the pdf statement at the end
+219          	- style= adjusts the style duh
+220          	- dftoc determines the number of levels that is opened in the bookmarks tab
+221          	- customize the bookmark labels before the proc means and sgplots then use the ods proclabel statement;
+222
+223
+224
+NOTE: ODS plot written: ./ods_output/freq_incident_date.svg

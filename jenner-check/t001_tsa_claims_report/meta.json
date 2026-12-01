@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_tsa_claims_report",
+  "source_file": "SAS_Code_TSA_Claims.sas",
+  "source_blob_sha": "a6e432542d64cc224288b76104e99116d54c7e5b",
+  "source_commit": "02caf060fec13bff16554b3134e99d8fb76d7b86",
+  "notes": "Full TSA claims cleaning + report script; proc import of the CSV replaced by 21 stand-in rows in autoexec.sas, ODS PDF path set to the working directory; all other steps unchanged."
+}
